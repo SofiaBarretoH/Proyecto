@@ -10,3 +10,4 @@ public class CrudmixtoApplication {
         SpringApplication.run(CrudmixtoApplication.class, args);
     }
 }
+
