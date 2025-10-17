@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Lista de Proyectos</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <h1>Proyectos</h1>
+    <a th:href="@{/proyectos/nuevo}">➕ Nuevo Proyecto</a> |
+    <a th:href="@{/empleados/lista}">Ver Empleados</a>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Empleado</th>
+                <th>Nombre</th>
+                <th>Descripción</th>
+                <th>Tareas</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="proyecto : ${proyectos}">
+                <td th:text="${proyecto.id}"></td>
+                <td th:text="${proyecto.empleadoId}"></td>
+                <td th:text="${proyecto.nombre}"></td>
+                <td th:text="${proyecto.descripcion}"></td>
+                <td>
+                    <ul>
+                        <li th:each="t : ${proyecto.tareas}" th:text="${t.titulo + ' - ' + t.estado}"></li>
+                    </ul>
+                </td>
+                <td>
+                    <a th:href="@{|/proyectos/editar/${proyecto.id}|}">✏️ Editar</a> |
+                    <a th:href="@{|/proyectos/eliminar/${proyecto.id}|}">🗑 Eliminar</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>

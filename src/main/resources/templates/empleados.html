@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Empleados</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <h1>Empleados</h1>
+
+    <a th:href="@{/empleados/nuevo}">Nuevo Empleado</a> |
+    <a th:href="@{/proyectos/lista}">Ver Proyectos</a>
+    <br><br>
+
+    <table border="1" cellpadding="5" cellspacing="0">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Cargo</th>
+                <th>Salario</th>
+                <th>Email</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="empleado : ${empleados}">
+                <td th:text="${empleado.id}"></td>
+                <td th:text="${empleado.nombre}"></td>
+                <td th:text="${empleado.cargo}"></td>
+                <td th:text="${empleado.salario}"></td>
+                <td th:text="${empleado.email}"></td>
+                <td>
+                    <a th:href="@{/empleados/editar/{id}(id=${empleado.id})}">Editar</a> |
+                    <a th:href="@{/empleados/eliminar/{id}(id=${empleado.id})}">Eliminar</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>

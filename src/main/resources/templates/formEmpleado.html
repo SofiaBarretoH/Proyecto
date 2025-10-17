@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Formulario Empleado</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <h1 th:text="${empleado.id != null} ? 'Editar Empleado' : 'Nuevo Empleado'"></h1>
+    <div th:if="${error}" style="color: red; border: 1px solid red; padding: 10px; margin-bottom: 10px;">
+        <p th:text="${error}"></p>
+    </div>
+    <form th:action="@{/empleados/guardar}" th:object="${empleado}" method="post">
+        <input type="hidden" th:field="*{id}" />
+        <p>Nombre: <input type="text" th:field="*{nombre}" /></p>
+        <p>Cargo: <input type="text" th:field="*{cargo}" /></p>
+        <p>Salario: <input type="text" th:field="*{salario}" /></p>
+        <p>Email: <input type="text" th:field="*{email}" /></p>
+        <button type="submit">💾 Guardar</button>
+    </form>
+    <a th:href="@{/empleados/lista}">⬅ Volver</a>
+</body>
+</html>

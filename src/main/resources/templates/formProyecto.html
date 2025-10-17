@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Formulario Proyecto</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <h1 th:text="${proyecto.id != null} ? 'Editar Proyecto' : 'Nuevo Proyecto'"></h1>
+    <form th:action="@{/proyectos/guardar}" th:object="${proyecto}" method="post">
+
+        <input type="hidden" th:if="${proyecto.id}" th:field="*{id}" />
+        <p>Nombre: <input type="text" th:field="*{nombre}" /></p>
+        <p>Descripción: <input type="text" th:field="*{descripcion}" /></p>
+        <p>Empleado ID: <input type="number" th:field="*{empleadoId}" /></p>
+
+        
+       <h3>Tareas</h3>
+        <div th:if="${#lists.isEmpty(proyecto.tareas)}">
+            <p>
+                Título: <input type="text" name="tareas[0].titulo" />
+                Estado: <input type="text" name="tareas[0].estado" />
+            </p>
+        </div>
+
+        <div th:each="tarea, iter : *{tareas}">
+            <p>
+                Título: <input type="text" th:field="*{tareas[__${iter.index}__].titulo}" />
+                Estado: <input type="text" th:field="*{tareas[__${iter.index}__].estado}" />
+            </p>
+        </div>
+
+
+        <button type="submit">💾 Guardar</button>
+    </form>
+    <a th:href="@{/proyectos/lista}"> ⬅ Volver </a>
+</body>
+</html>
